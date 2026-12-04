@@ -1,1 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="google-site-verification" content="ZsUQM9jK0XewpjDToAOe6UEjtcRKyCcLXijj3tVYkDk" />
+    <script>
+      const ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.' + 'com/gtag/js?id=G-F036MCFER4';
+      document.head.appendChild(ga);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F036MCFER4');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparar Dos Archivos Excel Online Gratis | Buscar Diferencias sin BUSCARV</title>
+    <meta name="description" content="Compara dos archivos Excel o CSV en segundos y encuentra filas repetidas o datos faltantes entre ambas listas sin usar fórmulas BUSCARV. 100% privado.">
+    
+    <script>
+        const s1 = document.createElement('script');
+        s1.src = 'https://cdnjs.' + 'cloudflare.com' + '/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+        document.head.appendChild(s1);
+    </script>
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #3730a3;
+            --accent: #107c41;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #d1d5db;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+        .container { max-width: 880px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 24px; }
+        h1 { color: var(--primary); font-size: 1.85rem; margin: 10px 0 8px; }
+        .badge { display: inline-block; background: #e0e7ff; color: var(--primary); padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .card { background: var(--card); border-radius: 12px; padding: 26px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        
+        .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+        .drop-box {
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: background 0.2s;
+        }
+        .drop-box:hover { background: #eef2ff; }
+        input[type="file"] { display: none; }
+
+        .col-selector { display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; background: #f9fafb; padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
+        label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary); }
+        select { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; }
+
+        .btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--primary-hover); }
+        .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+        .btn-green { background: var(--accent); margin-top: 12px; }
+        .btn-green:hover { background: #0b5c2f; }
+
+        .results { display: none; margin-top: 22px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .stat-card { padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+        .stat-card strong { display: block; font-size: 1.35rem; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+        th { background: #f3f4f6; }
+
+        .paywall {
+            display: none;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 18px;
+            text-align: center;
+        }
+        .paywall h3 { color: #b45309; margin-top: 0; }
+        .pay-btn {
+            display: inline-block;
+            background: #d97706;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+        .pay-btn:hover { background: #b45309; }
+        .seo-text { font-size: 0.92rem; color: #4b5563; }
+        .seo-text h2 { font-size: 1.2rem; color: var(--text); margin-top: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">🔍 Sin fórmulas BUSCARV: Procesamiento 100% local y privado</span>
+        <h1>Comparar Dos Archivos Excel o CSV Online</h1>
+        <p style="color: var(--muted); margin: 0;">Encuentra diferencias, registros faltantes y coincidencias entre dos tablas en segundos.</p>
+    </header>
+
+    <div class="card">
+        <div class="upload-grid">
+            <div class="drop-box" id="dropA">
+                <strong style="color: var(--primary);">📄 1. Cargar Archivo Base (Lista A)</strong>
+                <p id="nameA" style="font-size: 0.85rem; color: var(--muted); margin: 6px 0 0;">Haz clic para subir .xlsx o .csv</p>
+                <input type="file" id="fileA" accept=".xlsx,.xls,.csv">
+            </div>
+            <div class="drop-box" id="dropB">
+                <strong style="color: var(--primary);">📄 2. Cargar Archivo a Comparar (Lista B)</strong>
+                <p id="nameB" style="font-size: 0.85rem; color: var(--muted); margin: 6px 0 0;">Haz clic para subir .xlsx o .csv</p>
+                <input type="file" id="fileB" accept=".xlsx,.xls,.csv">
+            </div>
+        </div>
+
+        <div class="col-selector" id="colSelector">
+            <div>
+                <label for="colA">Columna clave en Lista A (ej. ID, Cédula, Código):</label>
+                <select id="colA"></select>
+            </div>
+            <div>
+                <label for="colB">Columna clave en Lista B (ej. ID, Cédula, Código):</label>
+                <select id="colB"></select>
+            </div>
+        </div>
+
+        <button class="btn" id="compareBtn" disabled>Comparar Ambas Listas Ahora</button>
+
+        <div class="results" id="resultsBox">
+            <div class="stats-grid">
+                <div class="stat-card" style="background:#ecfdf5; border-color:#a7f3d0;">
+                    <strong style="color:#065f46;" id="countMatch">0</strong>
+                    <span style="font-size:0.82rem;">Coinciden en ambos</span>
+                </div>
+                <div class="stat-card" style="background:#fef2f2; border-color:#fecaca;">
+                    <strong style="color:#991b1b;" id="countOnlyA">0</strong>
+                    <span style="font-size:0.82rem;">Solo en Lista A (Faltan en B)</span>
+                </div>
+                <div class="stat-card" style="background:#fffbeb; border-color:#fde68a;">
+                    <strong style="color:#92400e;" id="countOnlyB">0</strong>
+                    <span style="font-size:0.82rem;">Solo en Lista B (Nuevos)</span>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table id="previewTable">
+                    <thead>
+                        <tr>
+                            <th>Valor Clave</th>
+                            <th>Estado de Comparación</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <button class="btn btn-green" id="downloadBtn">Descargar Reporte de Diferencias en Excel (.xlsx)</button>
+
+            <div class="paywall" id="paywallBox">
+                <h3>🔒 Reporte Completo Detectado (<span id="extraCount">0</span> registros adicionales)</h3>
+                <p>La versión gratuita exporta hasta <strong>25 registros comparados</strong>. Para descargar el reporte completo con todas las diferencias y coincidencias de miles de filas, desbloquea la versión Pro:</p>
+                <button id="payBtn" class="pay-btn">Desbloquear Reporte Completo ($8 USD - PayPal)</button>
+                <p style="font-size: 0.85rem; color: #92400e; margin-top: 10px;">Tras pagar, envía tu comprobante para recibir tu código de activación al instante.</p>
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 6px;">¿Ya tienes tu código? <a href="#" id="unlockBtn">Ingresar código aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card seo-text">
+        <h2>¿Cómo comparar dos hojas de Excel para encontrar diferencias sin usar BUSCARV?</h2>
+        <p>Sube tus dos archivos (por ejemplo, el inventario del mes anterior y el inventario actual, o dos listas de facturas), elige la columna que tienen en común y obtén al instante qué registros faltan, cuáles son nuevos y cuáles coinciden.</p>
+    </div>
+</div>
+<script>
+    const FREE_LIMIT = 25;
+    let dataA = [], dataB = [];
+    let headersA = [], headersB = [];
+    let comparisonResult = [];
+    let isPro = localStorage.getItem('comp_pro_unlocked') === 'true';
+
+    const dropA = document.getElementById('dropA');
+    const dropB = document.getElementById('dropB');
+    const fileA = document.getElementById('fileA');
+    const fileB = document.getElementById('fileB');
+    const nameA = document.getElementById('nameA');
+    const nameB = document.getElementById('nameB');
+    const colSelector = document.getElementById('colSelector');
+    const colA = document.getElementById('colA');
+    const colB = document.getElementById('colB');
+    const compareBtn = document.getElementById('compareBtn');
+    const resultsBox = document.getElementById('resultsBox');
+    const previewBody = document.querySelector('#previewTable tbody');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const paywallBox = document.getElementById('paywallBox');
+    const extraCount = document.getElementById('extraCount');
+    const payBtn = document.getElementById('payBtn');
+    const unlockBtn = document.getElementById('unlockBtn');
+
+    payBtn.addEventListener('click', () => {
+        if (typeof gtag === 'function') { gtag('event', 'clic_pago_comparador'); }
+        const p1 = 'https://paypal.';
+        const p2 = 'me/JuniorCarreroVasquez?locale.x=es_XC&country.x=NI';
+        window.open(p1 + p2, '_blank');
+    });
+
+    dropA.addEventListener('click', () => fileA.click());
+    dropB.addEventListener('click', () => fileB.click());
+
+    fileA.addEventListener('change', (e) => loadExcel(e.target.files[0], 'A'));
+    fileB.addEventListener('change', (e) => loadExcel(e.target.files[0], 'B'));
+
+    async function loadExcel(file, side) {
+        if (!file) return;
+        if (!window.XLSX) {
+            alert('Cargando motor Excel, intenta de nuevo en 2 segundos.');
+            return;
+        }
+        const buffer = await file.arrayBuffer();
+        const wb = XLSX.read(buffer);
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+        if (rows.length < 2) {
+            alert('El archivo está vacío o solo tiene encabezados.');
+            return;
+        }
+
+        const headers = rows[0].map((h, i) => h ? String(h).trim() : `Columna ${i + 1}`);
+        const body = rows.slice(1);
+
+        if (side === 'A') {
+            headersA = headers;
+            dataA = body;
+            nameA.textContent = `✅ ${file.name} (${body.length} filas)`;
+            fillSelect(colA, headersA);
+        } else {
+            headersB = headers;
+            dataB = body;
+            nameB.textContent = `✅ ${file.name} (${body.length} filas)`;
+            fillSelect(colB, headersB);
+        }
+
+        if (dataA.length && dataB.length) {
+            colSelector.style.display = 'grid';
+            compareBtn.disabled = false;
+        }
+    }
+
+    function fillSelect(selectEl, headers) {
+        selectEl.innerHTML = '';
+        headers.forEach((h, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = h;
+            selectEl.appendChild(opt);
+        });
+    }
+
+    compareBtn.addEventListener('click', () => {
+        const idxA = parseInt(colA.value);
+        const idxB = parseInt(colB.value);
+
+        const setA = new Set(dataA.map(r => String(r[idxA] ?? '').trim()).filter(v => v !== ''));
+        const setB = new Set(dataB.map(r => String(r[idxB] ?? '').trim()).filter(v => v !== ''));
+
+        comparisonResult = [];
+        let matches = 0, onlyA = 0, onlyB = 0;
+
+        setA.forEach(val => {
+            if (setB.has(val)) {
+                matches++;
+                comparisonResult.push({ key: val, status: 'Coincide en ambas listas' });
+            } else {
+                onlyA++;
+                comparisonResult.push({ key: val, status: 'Solo en Lista A (Falta en B)' });
+            }
+        });
+
+        setB.forEach(val => {
+            if (!setA.has(val)) {
+                onlyB++;
+                comparisonResult.push({ key: val, status: 'Solo en Lista B (Nuevo / Falta en A)' });
+            }
+        });
+
+        document.getElementById('countMatch').textContent = matches;
+        document.getElementById('countOnlyA').textContent = onlyA;
+        document.getElementById('countOnlyB').textContent = onlyB;
+
+        if (typeof gtag === 'function') { gtag('event', 'comparar_excel'); }
+        renderResults();
+    });
+
+    function renderResults() {
+        resultsBox.style.display = 'block';
+        previewBody.innerHTML = '';
+
+        comparisonResult.slice(0, 12).forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><strong>${item.key}</strong></td><td>${item.status}</td>`;
+            previewBody.appendChild(tr);
+        });
+
+        if (isPro) {
+            downloadBtn.textContent = `Descargar Reporte Completo (${comparisonResult.length} registros - Pro Activo)`;
+            paywallBox.style.display = 'none';
+        } else if (comparisonResult.length > FREE_LIMIT) {
+            downloadBtn.textContent = `Descargar Muestra Gratuita (${FREE_LIMIT} de ${comparisonResult.length} registros)`;
+            extraCount.textContent = comparisonResult.length - FREE_LIMIT;
+            paywallBox.style.display = 'block';
+        } else {
+            downloadBtn.textContent = `Descargar Reporte en Excel (${comparisonResult.length} registros)`;
+            paywallBox.style.display = 'none';
+        }
+    }
+
+    downloadBtn.addEventListener('click', () => {
+        if (!window.XLSX) return;
+        if (typeof gtag === 'function') { gtag('event', 'descargar_comparacion_excel'); }
+        const toExport = isPro ? comparisonResult : comparisonResult.slice(0, FREE_LIMIT);
+        const rows = [['Valor_Clave', 'Estado_Comparacion'], ...toExport.map(r => [r.key, r.status])];
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Comparacion");
+        XLSX.writeFile(wb, "Reporte_Comparacion_Excel.xlsx");
+    });
+
+    unlockBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pass = prompt('Ingresa tu código de activación Pro:');
+        if (pass && pass.trim().toUpperCase() === 'COMP2026') {
+            localStorage.setItem('comp_pro_unlocked', 'true');
+            isPro = true;
+            alert('¡Acceso ilimitado activado! Ya puedes descargar el reporte completo.');
+            renderResults();
+        } else if (pass) {
+            alert('Código inválido.');
+        }
+    });
+</script>
+
+</body>
+</html>
 
