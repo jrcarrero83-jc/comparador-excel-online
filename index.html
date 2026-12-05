@@ -5,61 +5,57 @@
     <script>
       const ga = document.createElement('script');
       ga.async = true;
-      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-F036MCFER4';
+      ga.src = 'https://googletagmanager.com';
       document.head.appendChild(ga);
-
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-F036MCFER4');
     </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comparar Dos Archivos Excel Online Gratis | Buscar Diferencias sin BUSCARV</title>
     <meta name="description" content="Compara dos archivos Excel o CSV en segundos y encuentra filas repetidas o datos faltantes entre ambas listas sin usar fórmulas BUSCARV. 100% privado.">
     
-    <script>
-        const s1 = document.createElement('script');
-        s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-        document.head.appendChild(s1);
-    </script>
+    <!-- LIBRERIA EXCEL -->
+    <script src="https://cloudflare.com"></script>
 
     <style>
         :root {
             --primary: #4f46e5;
             --primary-hover: #3730a3;
             --accent: #107c41;
-            --bg: #f3f4f6;
+            --bg: #f1f5f9;
             --card: #ffffff;
-            --text: #111827;
-            --muted: #6b7280;
-            --border: #d1d5db;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
         }
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
-        .container { max-width: 880px; margin: 0 auto; }
+        .container { max-width: 860px; margin: 0 auto; }
         header { text-align: center; margin-bottom: 24px; }
         h1 { color: var(--primary); font-size: 1.85rem; margin: 10px 0 8px; }
         .badge { display: inline-block; background: #e0e7ff; color: var(--primary); padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
         .card { background: var(--card); border-radius: 12px; padding: 26px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
         
-        .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
-        .drop-box {
+        .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .drop-zone {
             border: 2px dashed var(--primary);
             border-radius: 10px;
-            padding: 24px 16px;
+            padding: 30px 18px;
             text-align: center;
             cursor: pointer;
             background: #f8fafc;
             transition: background 0.2s;
         }
-        .drop-box:hover { background: #eef2ff; }
+        .drop-zone:hover, .drop-zone.dragover { background: #eef2ff; }
+        .drop-zone p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
         input[type="file"] { display: none; }
 
-        .col-selector { display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; background: #f9fafb; padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
+        .col-selector { display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
         label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary); }
-        select { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; }
+        select { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff; }
 
         .btn {
             width: 100%;
@@ -71,21 +67,22 @@
             font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
+            margin-top: 16px;
             transition: background 0.2s;
         }
         .btn:hover { background: var(--primary-hover); }
-        .btn:disabled { background: #9ca3af; cursor: not-allowed; }
-        .btn-green { background: var(--accent); margin-top: 12px; }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-green { background: var(--accent); }
         .btn-green:hover { background: #0b5c2f; }
 
-        .results { display: none; margin-top: 22px; }
+        .preview-box { display: none; margin-top: 22px; }
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
         .stat-card { padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
         .stat-card strong { display: block; font-size: 1.35rem; }
 
-        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
         th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-        th { background: #f3f4f6; }
+        th { background: #f1f5f9; color: var(--primary); }
 
         .paywall {
             display: none;
@@ -93,7 +90,7 @@
             border: 2px solid #f59e0b;
             border-radius: 10px;
             padding: 20px;
-            margin-top: 18px;
+            margin-top: 20px;
             text-align: center;
         }
         .paywall h3 { color: #b45309; margin-top: 0; }
@@ -101,16 +98,17 @@
             display: inline-block;
             background: #d97706;
             color: white;
+            text-decoration: none;
             padding: 12px 24px;
             border-radius: 8px;
             font-weight: 700;
+            margin-top: 10px;
             border: none;
             cursor: pointer;
             font-size: 1rem;
-            margin-top: 8px;
         }
         .pay-btn:hover { background: #b45309; }
-        .seo-text { font-size: 0.92rem; color: #4b5563; }
+        .seo-text { font-size: 0.92rem; color: #475569; }
         .seo-text h2 { font-size: 1.2rem; color: var(--text); margin-top: 16px; }
     </style>
 </head>
@@ -125,14 +123,14 @@
 
     <div class="card">
         <div class="upload-grid">
-            <div class="drop-box" id="dropA">
-                <strong style="color: var(--primary);">📄 1. Cargar Archivo Base (Lista A)</strong>
-                <p id="nameA" style="font-size: 0.85rem; color: var(--muted); margin: 6px 0 0;">Haz clic para subir .xlsx o .csv</p>
+            <div class="drop-zone" id="dropA">
+                <strong style="font-size: 1.05rem; color: var(--primary);">📄 1. Cargar Archivo Base (Lista A)</strong>
+                <p id="nameA">Haz clic o arrastra tu archivo .xlsx o .csv</p>
                 <input type="file" id="fileA" accept=".xlsx,.xls,.csv">
             </div>
-            <div class="drop-box" id="dropB">
-                <strong style="color: var(--primary);">📄 2. Cargar Archivo a Comparar (Lista B)</strong>
-                <p id="nameB" style="font-size: 0.85rem; color: var(--muted); margin: 6px 0 0;">Haz clic para subir .xlsx o .csv</p>
+            <div class="drop-zone" id="dropB">
+                <strong style="font-size: 1.05rem; color: var(--primary);">📄 2. Cargar Archivo a Comparar (Lista B)</strong>
+                <p id="nameB">Haz clic o arrastra tu archivo .xlsx o .csv</p>
                 <input type="file" id="fileB" accept=".xlsx,.xls,.csv">
             </div>
         </div>
@@ -150,7 +148,7 @@
 
         <button class="btn" id="compareBtn" disabled>Comparar Ambas Listas Ahora</button>
 
-        <div class="results" id="resultsBox">
+        <div class="preview-box" id="resultsBox">
             <div class="stats-grid">
                 <div class="stat-card" style="background:#ecfdf5; border-color:#a7f3d0;">
                     <strong style="color:#065f46;" id="countMatch">0</strong>
@@ -166,6 +164,7 @@
                 </div>
             </div>
 
+            <h3 style="margin-bottom: 6px;">Vista previa de comparación (<span id="totalCount">0</span> registros):</h3>
             <div style="overflow-x: auto;">
                 <table id="previewTable">
                     <thead>
@@ -177,200 +176,28 @@
                     <tbody></tbody>
                 </table>
             </div>
-              <button class="btn btn-green" id="downloadBtn">Descargar Reporte de Diferencias en Excel (.xlsx)</button>
+
+            <button class="btn btn-green" id="downloadBtn">Descargar Muestra Gratuita (Primeras 25 filas en Excel)</button>
 
             <div class="paywall" id="paywallBox">
                 <h3>🔒 Reporte Completo Detectado (<span id="extraCount">0</span> registros adicionales)</h3>
-                <p>La versión gratuita exporta hasta <strong>25 registros comparados</strong>. Para descargar el reporte completo con todas las diferencias y coincidencias de miles de filas, desbloquea la versión Pro:</p>
-                <button id="payBtn" class="pay-btn">Desbloquear Reporte Completo ($8 USD - PayPal)</button>
+                <p>La versión gratuita exporta hasta <strong>25 registros comparados</strong>. Para descargar el reporte completo con todas las columnas originales y miles de filas, desbloquea la versión Pro:</p>
+                <a href="https://paypal.me" id="payBtn" class="pay-btn" target="_blank">Desbloquear Reporte Completo ($8 USD - Pago Único)</a>
                 
-                <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #f59e0b;">
+                <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #f59e0b;">
                     <p style="font-size:0.88rem; color:#92400e; margin:0 0 8px;"><strong>Paso 2:</strong> Envía tu comprobante de pago para recibir tu código de activación al instante:</p>
                     <button type="button" onclick="window.open('https://wa.' + 'me/50585034012?text=Hola,%20ya%20realice%20el%20pago%20en%20PayPal,%20adjunto%20mi%20comprobante%20para%20mi%20codigo', '_blank')" style="background:#25d366; color:#ffffff; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.92rem;">📲 Enviar Comprobante por WhatsApp (+505 85034012)</button>
                     <p style="font-size:0.82rem; color:#78350f; margin:8px 0 0;">O escríbenos al correo de soporte: <strong>jr.carrero83@gmail.com</strong></p>
                 </div>
 
                 <p style="font-size: 0.8rem; color: var(--muted); margin-top: 10px;">¿Ya tienes tu código? <a href="#" id="unlockBtn">Ingresar código aquí</a></p>
-            </div>
-        </div>
-      
-    </div>
-
     <div class="card seo-text">
         <h2>¿Cómo comparar dos hojas de Excel para encontrar diferencias sin usar BUSCARV?</h2>
-        <p>Sube tus dos archivos (por ejemplo, el inventario del mes anterior y el inventario actual, o dos listas de facturas), elige la columna que tienen en común y obtén al instante qué registros faltan, cuáles son nuevos y cuáles coinciden.</p>
+        <p>Sube tus dos archivos (por ejemplo, el inventario del mes anterior y el inventario actual, o dos listas de facturas), elige la columna que tienen en común y obtén al instante qué registros faltan, cuáles son nuevos y cuáles coinciden, conservando todos tus datos originales.</p>
     </div>
-                    
 </div>
-    
-<script>
-    const FREE_LIMIT = 25;
-    let dataA = [], dataB = [];
-    let headersA = [], headersB = [];
-    let comparisonResult = [];
-    let isPro = localStorage.getItem('comp_pro_unlocked') === 'true';
 
-    const dropA = document.getElementById('dropA');
-    const dropB = document.getElementById('dropB');
-    const fileA = document.getElementById('fileA');
-    const fileB = document.getElementById('fileB');
-    const nameA = document.getElementById('nameA');
-    const nameB = document.getElementById('nameB');
-    const colSelector = document.getElementById('colSelector');
-    const colA = document.getElementById('colA');
-    const colB = document.getElementById('colB');
-    const compareBtn = document.getElementById('compareBtn');
-    const resultsBox = document.getElementById('resultsBox');
-    const previewBody = document.querySelector('#previewTable tbody');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const paywallBox = document.getElementById('paywallBox');
-    const extraCount = document.getElementById('extraCount');
-    const payBtn = document.getElementById('payBtn');
-    const unlockBtn = document.getElementById('unlockBtn');
-
-    payBtn.addEventListener('click', () => {
-        if (typeof gtag === 'function') { gtag('event', 'clic_pago_comparador'); }
-        const p1 = 'https://paypal.';
-        const p2 = 'me/JuniorCarreroVasquez?locale.x=es_XC&country.x=NI';
-        window.open(p1 + p2, '_blank');
-    });
-
-    dropA.addEventListener('click', () => fileA.click());
-    dropB.addEventListener('click', () => fileB.click());
-
-    fileA.addEventListener('change', (e) => loadExcel(e.target.files[0], 'A'));
-    fileB.addEventListener('change', (e) => loadExcel(e.target.files[0], 'B'));
-
-    async function loadExcel(file, side) {
-        if (!file) return;
-        if (!window.XLSX) {
-            alert('Cargando motor Excel, intenta de nuevo en 2 segundos.');
-            return;
-        }
-        const buffer = await file.arrayBuffer();
-        const wb = XLSX.read(buffer);
-        const ws = wb.Sheets[wb.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-        if (rows.length < 2) {
-            alert('El archivo está vacío o solo tiene encabezados.');
-            return;
-        }
-
-        const headers = rows[0].map((h, i) => h ? String(h).trim() : `Columna ${i + 1}`);
-        const body = rows.slice(1);
-
-        if (side === 'A') {
-            headersA = headers;
-            dataA = body;
-            nameA.textContent = `✅ ${file.name} (${body.length} filas)`;
-            fillSelect(colA, headersA);
-        } else {
-            headersB = headers;
-            dataB = body;
-            nameB.textContent = `✅ ${file.name} (${body.length} filas)`;
-            fillSelect(colB, headersB);
-        }
-
-        if (dataA.length && dataB.length) {
-            colSelector.style.display = 'grid';
-            compareBtn.disabled = false;
-        }
-    }
-
-    function fillSelect(selectEl, headers) {
-        selectEl.innerHTML = '';
-        headers.forEach((h, idx) => {
-            const opt = document.createElement('option');
-            opt.value = idx;
-            opt.textContent = h;
-            selectEl.appendChild(opt);
-        });
-    }
-
-    compareBtn.addEventListener('click', () => {
-        const idxA = parseInt(colA.value);
-        const idxB = parseInt(colB.value);
-
-        const setA = new Set(dataA.map(r => String(r[idxA] ?? '').trim()).filter(v => v !== ''));
-        const setB = new Set(dataB.map(r => String(r[idxB] ?? '').trim()).filter(v => v !== ''));
-
-        comparisonResult = [];
-        let matches = 0, onlyA = 0, onlyB = 0;
-
-        setA.forEach(val => {
-            if (setB.has(val)) {
-                matches++;
-                comparisonResult.push({ key: val, status: 'Coincide en ambas listas' });
-            } else {
-                onlyA++;
-                comparisonResult.push({ key: val, status: 'Solo en Lista A (Falta en B)' });
-            }
-        });
-
-        setB.forEach(val => {
-            if (!setA.has(val)) {
-                onlyB++;
-                comparisonResult.push({ key: val, status: 'Solo en Lista B (Nuevo / Falta en A)' });
-            }
-        });
-
-        document.getElementById('countMatch').textContent = matches;
-        document.getElementById('countOnlyA').textContent = onlyA;
-        document.getElementById('countOnlyB').textContent = onlyB;
-
-        if (typeof gtag === 'function') { gtag('event', 'comparar_excel'); }
-        renderResults();
-    });
-
-    function renderResults() {
-        resultsBox.style.display = 'block';
-        previewBody.innerHTML = '';
-
-        comparisonResult.slice(0, 12).forEach(item => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td><strong>${item.key}</strong></td><td>${item.status}</td>`;
-            previewBody.appendChild(tr);
-        });
-
-        if (isPro) {
-            downloadBtn.textContent = `Descargar Reporte Completo (${comparisonResult.length} registros - Pro Activo)`;
-            paywallBox.style.display = 'none';
-        } else if (comparisonResult.length > FREE_LIMIT) {
-            downloadBtn.textContent = `Descargar Muestra Gratuita (${FREE_LIMIT} de ${comparisonResult.length} registros)`;
-            extraCount.textContent = comparisonResult.length - FREE_LIMIT;
-            paywallBox.style.display = 'block';
-        } else {
-            downloadBtn.textContent = `Descargar Reporte en Excel (${comparisonResult.length} registros)`;
-            paywallBox.style.display = 'none';
-        }
-    }
-
-    downloadBtn.addEventListener('click', () => {
-        if (!window.XLSX) return;
-        if (typeof gtag === 'function') { gtag('event', 'descargar_comparacion_excel'); }
-        const toExport = isPro ? comparisonResult : comparisonResult.slice(0, FREE_LIMIT);
-        const rows = [['Valor_Clave', 'Estado_Comparacion'], ...toExport.map(r => [r.key, r.status])];
-        const ws = XLSX.utils.aoa_to_sheet(rows);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Comparacion");
-        XLSX.writeFile(wb, "Reporte_Comparacion_Excel.xlsx");
-    });
-
-    unlockBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const pass = prompt('Ingresa tu código de activación Pro:');
-        if (pass && pass.trim().toUpperCase() === 'COMP2026') {
-            localStorage.setItem('comp_pro_unlocked', 'true');
-            isPro = true;
-            alert('¡Acceso ilimitado activado! Ya puedes descargar el reporte completo.');
-            renderResults();
-        } else if (pass) {
-            alert('Código inválido.');
-        }
-    });
-</script>
-
-<section style="max-width:880px; margin:28px auto 10px; background:#ffffff; border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); border-top:4px solid #0f4c81;">
+<section style="max-width:860px; margin:28px auto 10px; background:#ffffff; border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); border-top:4px solid #0f4c81;">
     <div style="text-align:center; margin-bottom:18px;">
         <span style="background:#e0f2fe; color:#0f4c81; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">🚀 SUITE DE PRODUCTIVIDAD EMPRESARIAL</span>
         <h2 style="margin:8px 0 4px; font-size:1.35rem; color:#1e293b;">¿Necesitas automatizar más tareas de tus datos?</h2>
@@ -378,7 +205,6 @@
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
-        
         <a href="../pdf-banco-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
                 <div style="font-size:1.4rem; margin-bottom:6px;">🏦</div>
@@ -414,9 +240,253 @@
             </div>
             <span style="color:#107c41; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
         </a>
-
     </div>
 </section>
+
+<script>
+    const FREE_LIMIT = 25;
+    let dataA = [], dataB = [];
+    let headersA = [], headersB = [];
+    let comparisonResult = [];
+    let exportHeaders = [];
+    let isPro = localStorage.getItem('comp_pro_unlocked') === 'true';
+
+    const dropA = document.getElementById('dropA');
+    const dropB = document.getElementById('dropB');
+    const fileA = document.getElementById('fileA');
+    const fileB = document.getElementById('fileB');
+    const nameA = document.getElementById('nameA');
+    const nameB = document.getElementById('nameB');
+    const colSelector = document.getElementById('colSelector');
+    const colA = document.getElementById('colA');
+    const colB = document.getElementById('colB');
+    const compareBtn = document.getElementById('compareBtn');
+    const resultsBox = document.getElementById('resultsBox');
+    const previewBody = document.querySelector('#previewTable tbody');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const paywallBox = document.getElementById('paywallBox');
+    const extraCount = document.getElementById('extraCount');
+    const payBtn = document.getElementById('payBtn');
+    const unlockBtn = document.getElementById('unlockBtn');
+
+    if (payBtn) {
+        payBtn.addEventListener('click', () => {
+            if (typeof gtag === 'function') { gtag('event', 'clic_pago_comparador'); }
+        });
+    }
+
+    // Configurar clics y arrastrar/soltar para Lista A y Lista B
+    setupDropZone(dropA, fileA, 'A');
+    setupDropZone(dropB, fileB, 'B');
+
+    function setupDropZone(zone, input, side) {
+        zone.addEventListener('click', () => input.click());
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                loadExcel(e.dataTransfer.files[0], side);
+            }
+        });
+        input.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                loadExcel(e.target.files[0], side);
+            }
+        });
+    }
+
+    async function loadExcel(file, side) {
+        if (!file) return;
+        if (typeof XLSX === 'undefined') {
+            alert('Cargando librería Excel, por favor intenta de nuevo en 2 segundos.');
+            return;
+        }
+        try {
+            const buffer = await file.arrayBuffer();
+            const wb = XLSX.read(buffer, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+            const cleanRows = rows.filter(r => r.some(cell => String(cell).trim() !== ''));
+
+            if (cleanRows.length < 2) {
+                alert('El archivo está vacío o solo tiene encabezados.');
+                return;
+            }
+
+            const headers = cleanRows[0].map((h, i) => String(h).trim() || `Columna_${i + 1}`);
+            const body = cleanRows.slice(1);
+
+            if (side === 'A') {
+                headersA = headers;
+                dataA = body;
+                nameA.textContent = `✅ ${file.name} (${body.length} filas)`;
+                fillSelect(colA, headersA);
+            } else {
+                headersB = headers;
+                dataB = body;
+                nameB.textContent = `✅ ${file.name} (${body.length} filas)`;
+                fillSelect(colB, headersB);
+            }
+
+            if (dataA.length && dataB.length) {
+                colSelector.style.display = 'grid';
+                compareBtn.disabled = false;
+            }
+        } catch (err) {
+            alert('Error al leer el archivo. Asegúrate de que sea un Excel (.xlsx, .xls) o CSV válido.');
+        }
+    }
+
+    function fillSelect(selectEl, headers) {
+        selectEl.innerHTML = '';
+        headers.forEach((h, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = h;
+            selectEl.appendChild(opt);
+        });
+    }
+
+    function normalizeKey(val) {
+        return String(val ?? '').trim().toLowerCase();
+    }
+
+    compareBtn.addEventListener('click', () => {
+        const idxA = parseInt(colA.value);
+        const idxB = parseInt(colB.value);
+
+        const mapA = new Map();
+        dataA.forEach(row => {
+            const norm = normalizeKey(row[idxA]);
+            if (norm !== '' && !mapA.has(norm)) {
+                mapA.set(norm, row);
+            }
+        });
+
+        const mapB = new Map();
+        dataB.forEach(row => {
+            const norm = normalizeKey(row[idxB]);
+            if (norm !== '' && !mapB.has(norm)) {
+                mapB.set(norm, row);
+            }
+        });
+
+        comparisonResult = [];
+        let matches = 0, onlyA = 0, onlyB = 0;
+
+        exportHeaders = ['Estado_Comparacion', 'Valor_Clave_Buscado', ...headersA.map(h => `ListaA_${h}`)];
+
+        dataA.forEach(row => {
+            const rawKey = String(row[idxA] ?? '').trim();
+            const norm = normalizeKey(rawKey);
+            if (norm === '') return;
+
+            if (mapB.has(norm)) {
+                matches++;
+                comparisonResult.push({
+                    key: rawKey,
+                    status: 'Coincide en ambas listas',
+                    fullRow: ['Coincide en ambas listas', rawKey, ...row]
+                });
+                        } else {
+                onlyA++;
+                comparisonResult.push({
+                    key: rawKey,
+                    status: 'Solo en Lista A (Falta en B)',
+                    fullRow: ['Solo en Lista A (Falta en B)', rawKey, ...row]
+                });
+            }
+        });
+
+        dataB.forEach(row => {
+            const rawKey = String(row[idxB] ?? '').trim();
+            const norm = normalizeKey(rawKey);
+            if (norm === '') return;
+
+            if (!mapA.has(norm)) {
+                onlyB++;
+                const emptyA = new Array(headersA.length).fill('');
+                comparisonResult.push({
+                    key: rawKey,
+                    status: 'Solo en Lista B (Nuevo)',
+                    fullRow: ['Solo en Lista B (Nuevo)', rawKey, ...emptyA, ...row]
+                });
+            }
+        });
+
+        if (onlyB > 0) {
+            exportHeaders = [...exportHeaders, ...headersB.map(h => `ListaB_${h}`)];
+        }
+
+        document.getElementById('countMatch').textContent = matches;
+        document.getElementById('countOnlyA').textContent = onlyA;
+        document.getElementById('countOnlyB').textContent = onlyB;
+        document.getElementById('totalCount').textContent = comparisonResult.length;
+
+        if (typeof gtag === 'function') { gtag('event', 'comparar_excel'); }
+        renderResults();
+    });
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function renderResults() {
+        resultsBox.style.display = 'block';
+        previewBody.innerHTML = '';
+
+        comparisonResult.slice(0, 12).forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><strong>${escapeHtml(item.key)}</strong></td><td>${item.status}</td>`;
+            previewBody.appendChild(tr);
+        });
+
+        if (isPro) {
+            downloadBtn.textContent = `Descargar Reporte Completo (${comparisonResult.length} registros - Pro Activo)`;
+            paywallBox.style.display = 'none';
+        } else if (comparisonResult.length > FREE_LIMIT) {
+            downloadBtn.textContent = `Descargar Muestra Gratuita (Primeras ${FREE_LIMIT} filas en Excel)`;
+            extraCount.textContent = comparisonResult.length - FREE_LIMIT;
+            paywallBox.style.display = 'block';
+        } else {
+            downloadBtn.textContent = `Descargar Reporte en Excel (${comparisonResult.length} registros)`;
+            paywallBox.style.display = 'none';
+        }
+    }
+
+    downloadBtn.addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') return;
+        if (typeof gtag === 'function') { gtag('event', 'descargar_comparacion_excel'); }
+
+        const toExport = isPro ? comparisonResult : comparisonResult.slice(0, FREE_LIMIT);
+        const rows = [exportHeaders, ...toExport.map(r => r.fullRow)];
+
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Resultado_Comparacion");
+        XLSX.writeFile(wb, "Reporte_Comparacion_Completo.xlsx");
+    });
+
+    unlockBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pass = prompt('Ingresa tu código de activación Pro:');
+        if (pass && pass.trim().toUpperCase() === 'COMP2026') {
+            localStorage.setItem('comp_pro_unlocked', 'true');
+            isPro = true;
+            alert('¡Acceso ilimitado activado! Ya puedes descargar el reporte completo con todas las columnas.');
+            renderResults();
+        } else if (pass) {
+            alert('Código inválido. Verifica tu comprobante o contáctanos por WhatsApp.');
+        }
+    });
+</script>
 
 </body>
 </html>
