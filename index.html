@@ -204,8 +204,24 @@
                 <p>La versión gratuita exporta hasta <strong>25 registros comparados</strong>. Para descargar el reporte completo con todas las columnas originales y miles de filas, desbloquea la versión Pro:</p>
                 <button type="button" id="payBtn" class="pay-btn">Desbloquear Reporte Completo ($8 USD - Pago Único)</button>
                
-            </script>
-    <section style="max-width:880px; margin:28px auto 10px; background:#ffffff; border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); border-top:4px solid #0f4c81;">
+                           <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #f59e0b;">
+                    <p style="font-size:0.88rem; color:#92400e; margin:0 0 8px;"><strong>Paso 2:</strong> Envía tu comprobante de pago para recibir tu código de activación al instante:</p>
+                    <button type="button" class="wa-trigger" style="background:#25d366; color:#ffffff; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.92rem;">📲 Enviar Comprobante por WhatsApp (+505 85034012)</button>
+                    <p style="font-size:0.82rem; color:#78350f; margin:8px 0 0;">O escríbenos al correo de soporte: <strong>jr.carrero83@gmail.com</strong></p>
+                </div>
+
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 10px;">¿Ya tienes tu código de licencia? <a href="#" id="unlockBtn">Ingresar código aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card seo-text">
+        <h2>¿Cómo comparar dos hojas de Excel para encontrar diferencias sin usar BUSCARV?</h2>
+        <p>Sube tus dos archivos (por ejemplo, el inventario del mes anterior y el inventario actual, o dos listas de facturas), elige la columna que tienen en común y obtén al instante qué registros faltan, cuáles son nuevos y cuáles coinciden, conservando todos tus datos originales.</p>
+    </div>
+</div>
+
+<section style="max-width:860px; margin:28px auto 10px; background:#ffffff; border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); border-top:4px solid #0f4c81;">
     <div style="text-align:center; margin-bottom:18px;">
         <span style="background:#e0f2fe; color:#0f4c81; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">🚀 SUITE DE PRODUCTIVIDAD EMPRESARIAL</span>
         <h2 style="margin:8px 0 4px; font-size:1.35rem; color:#1e293b;">¿Necesitas automatizar más tareas de tus datos?</h2>
@@ -213,7 +229,6 @@
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
-        
         <a href="../pdf-banco-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
                 <div style="font-size:1.4rem; margin-bottom:6px;">🏦</div>
@@ -249,11 +264,125 @@
             </div>
             <span style="color:#107c41; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
         </a>
-
     </div>
 </section>
 
+<script>
+    const FREE_LIMIT = 25;
+    let dataA = new Array();
+    let dataB = new Array();
+    let headersA = new Array();
+    let headersB = new Array();
+    let comparisonResult = new Array();
+    let exportHeaders = new Array();
+    let isPro = localStorage.getItem('comp_pro_unlocked') === 'true';
 
+    const dropA = document.getElementById('dropA');
+    const dropB = document.getElementById('dropB');
+    const fileA = document.getElementById('fileA');
+    const fileB = document.getElementById('fileB');
+    const nameA = document.getElementById('nameA');
+    const nameB = document.getElementById('nameB');
+    const colSelector = document.getElementById('colSelector');
+    const colA = document.getElementById('colA');
+    const colB = document.getElementById('colB');
+    const compareBtn = document.getElementById('compareBtn');
+    const resultsBox = document.getElementById('resultsBox');
+    const previewBody = document.querySelector('#previewTable tbody');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const paywallBox = document.getElementById('paywallBox');
+    const extraCount = document.getElementById('extraCount');
+    const payBtn = document.getElementById('payBtn');
+    const unlockBtn = document.getElementById('unlockBtn');
+
+    document.querySelectorAll('.wa-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const w1 = 'https://wa.';
+            const w2 = 'me/50585034012?text=Hola,%20ya%20realice%20el%20pago%20en%20PayPal,%20adjunto%20mi%20comprobante%20para%20mi%20codigo';
+            window.open(w1 + w2, '_blank');
+        });
+    });
+
+    if (payBtn) {
+        payBtn.addEventListener('click', () => {
+            if (typeof gtag === 'function') { gtag('event', 'clic_pago_comparador'); }
+            const p1 = 'https://paypal.';
+            const p2 = 'me/JuniorCarreroVasquez?locale.x=es_XC&country.x=NI';
+            window.open(p1 + p2, '_blank');
+        });
+    }
+
+    setupDropZone(dropA, fileA, 'A');
+    setupDropZone(dropB, fileB, 'B');
+
+    function setupDropZone(zone, input, side) {
+        zone.addEventListener('click', () => input.click());
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                loadExcel(e.dataTransfer.files.item(0), side);
+            }
+        });
+        input.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                loadExcel(e.target.files.item(0), side);
+            }
+        });
+    }
+
+    async function loadExcel(file, side) {
+        if (!file) return;
+        if (typeof XLSX === 'undefined') {
+            alert('Cargando librería Excel, por favor intenta de nuevo en 2 segundos.');
+            return;
+        }
+        try {
+            const buffer = await file.arrayBuffer();
+            const wb = XLSX.read(buffer, { type: 'array' });
+            const firstSheetName = wb.SheetNames.at(0);
+            const ws = wb.Sheets[firstSheetName];
+            const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+            const cleanRows = rows.filter(r => r.some(cell => String(cell).trim() !== ''));
+
+            if (cleanRows.length < 2) {
+                alert('El archivo está vacío o solo tiene encabezados.');
+                return;
+            }
+
+            const headerRow = cleanRows.at(0);
+            const headers = headerRow.map((h, i) => String(h).trim() || `Columna_${i + 1}`);
+            const body = cleanRows.slice(1);
+
+            if (side === 'A') {
+                headersA = headers;
+                dataA = body;
+                nameA.textContent = `✅ ${file.name} (${body.length} filas)`;
+                fillSelect(colA, headersA);
+            } else {
+                headersB = headers;
+                dataB = body;
+                nameB.textContent = `✅ ${file.name} (${body.length} filas)`;
+                fillSelect(colB, headersB);
+            }
+
+            if (dataA.length && dataB.length) {
+                colSelector.style.display = 'grid';
+                compareBtn.disabled = false;
+            }
+        } catch (err) {
+            alert('Error al leer el archivo. Asegúrate de que sea un Excel (.xlsx, .xls) o CSV válido.');
+        }
+    }
+
+    function fillSelect(selectEl, headers) {
+        selectEl.innerHTML = '';
+        headers.forEach((h, idx) => {
+</script>
 </body>
 </html>
-                
