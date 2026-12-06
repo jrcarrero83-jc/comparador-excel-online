@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
   <meta name="google-site-verification" content="ZsUQM9jK0XewpjDToAOe6UEjtcRKyCcLXijj3tVYkDk" />
-  <!-- Google Analytics -->
   <script>
     const ga = document.createElement('script');
     ga.async = true;
@@ -19,7 +18,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comparar Dos Archivos Excel Online Gratis | Buscar Diferencias sin BUSCARV</title>
   <meta name="description" content="Compara dos archivos Excel o CSV en segundos y encuentra filas repetidas o datos faltantes entre ambas listas sin usar fórmulas BUSCARV. 100% privado.">
-  <!-- Carga segura de SheetJS (Excel) -->
   <script>
     const s1 = document.createElement('script');
     const c1 = 'https://cdnjs.cloudflare.';
@@ -62,11 +60,13 @@
     .pay-btn:hover { background: #b45309; }
     .seo-text { font-size: 0.92rem; color: #475569; }
     .seo-text h2 { font-size: 1.2rem; color: var(--text); margin-top: 16px; }
+    .suite-section { max-width: 860px; margin: 28px auto 10px; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid #0f4c81; }
+    .suite-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .suite-card { text-decoration: none; color: inherit; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- BARRA SUPERIOR DE WHATSAPP Y CORREO -->
     <div style="margin-bottom:18px; padding:14px; border-top:1px dashed #f59e0b; border-bottom:1px dashed #f59e0b; background:#fffbeb; border-radius:8px;">
       <p style="font-size:0.88rem; color:#92400e; margin:0 0 8px;"><strong>Paso 2:</strong> Envía tu comprobante de pago para recibir tu código de activación al instante:</p>
       <button type="button" class="wa-trigger" style="background:#25d366; color:#ffffff; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.92rem;">📲 Enviar Comprobante por WhatsApp (+505 85034012)</button>
@@ -137,7 +137,6 @@
 
         <button class="btn btn-green" id="downloadBtn">Descargar Muestra Gratuita (Primeras 25 filas en Excel)</button>
 
-        <!-- MURO DE PAGO -->
         <div class="paywall" id="paywallBox">
           <h3>🔒 Reporte Completo Detectado (<span id="extraCount">0</span> registros adicionales)</h3>
           <p>La versión gratuita exporta hasta <strong>25 registros comparados</strong>. Para descargar el reporte completo con todas las columnas originales y miles de filas, desbloquea la versión Pro:</p>
@@ -158,14 +157,14 @@
     </div>
   </div>
 
-  <section style="max-width:860px; margin:28px auto 10px; background:#ffffff; border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); border-top:4px solid #0f4c81;">
+  <section class="suite-section">
     <div style="text-align:center; margin-bottom:18px;">
       <span style="background:#e0f2fe; color:#0f4c81; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">🚀 SUITE DE PRODUCTIVIDAD EMPRESARIAL</span>
       <h2 style="margin:8px 0 4px; font-size:1.35rem; color:#1e293b;">¿Necesitas automatizar más tareas de tus datos?</h2>
       <p style="margin:0; color:#64748b; font-size:0.9rem;">Prueba nuestras otras herramientas web 100% privadas (tus archivos nunca salen de tu PC):</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
-      <a href="../pdf-banco-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
+    <div class="suite-grid">
+      <a href="../pdf-banco-excel/" class="suite-card">
         <div>
           <div style="font-size:1.4rem; margin-bottom:6px;">🏦</div>
           <strong style="color:#0f4c81; font-size:0.98rem; display:block; margin-bottom:4px;">PDF Bancario a Excel</strong>
@@ -173,7 +172,7 @@
         </div>
         <span style="color:#0f4c81; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
       </a>
-      <a href="../limpiador-whatsapp-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
+      <a href="../limpiador-whatsapp-excel/" class="suite-card">
         <div>
           <div style="font-size:1.4rem; margin-bottom:6px;">💬</div>
           <strong style="color:#075e54; font-size:0.98rem; display:block; margin-bottom:4px;">Números para WhatsApp</strong>
@@ -181,7 +180,7 @@
         </div>
         <span style="color:#075e54; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
       </a>
-      <a href="../comparador-excel-online/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
+      <a href="../comparador-excel-online/" class="suite-card">
         <div>
           <div style="font-size:1.4rem; margin-bottom:6px;">🔍</div>
           <strong style="color:#4f46e5; font-size:0.98rem; display:block; margin-bottom:4px;">Comparar 2 Excel</strong>
@@ -189,7 +188,7 @@
         </div>
         <span style="color:#4f46e5; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
       </a>
-      <a href="../limpiador-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
+      <a href="../limpiador-excel/" class="suite-card">
         <div>
           <div style="font-size:1.4rem; margin-bottom:6px;">📊</div>
           <strong style="color:#107c41; font-size:0.98rem; display:block; margin-bottom:4px;">Unir y Limpiar Excel</strong>
@@ -202,12 +201,14 @@
 
   <script>
     const FREE_LIMIT = 25;
-    let dataA = new Array();
-    let dataB = new Array();
-    let headersA = new Array();
-    let headersB = new Array();
-    let comparisonResult = new Array();
-    let exportHeaders = new Array();
+    const LICENSE_CODES = ['PRO2026', 'EXCELPRO8', 'VIP8503'];
+
+    let dataA = [];
+    let dataB = [];
+    let headersA = [];
+    let headersB = [];
+    let comparisonResult = [];
+    let exportHeaders = [];
     let isPro = localStorage.getItem('comp_pro_unlocked') === 'true';
 
     const dropA = document.getElementById('dropA');
@@ -261,12 +262,12 @@
         e.preventDefault();
         zone.classList.remove('dragover');
         if (e.dataTransfer.files.length) {
-          loadExcel(e.dataTransfer.files.item(0), side);
+          loadExcel(e.dataTransfer.files[0], side);
         }
       });
       input.addEventListener('change', (e) => {
         if (e.target.files.length) {
-          loadExcel(e.target.files.item(0), side);
+          loadExcel(e.target.files[0], side);
         }
       });
     }
@@ -280,17 +281,20 @@
       try {
         const buffer = await file.arrayBuffer();
         const wb = XLSX.read(buffer, { type: 'array' });
-        const firstSheetName = wb.SheetNames.at(0);
+        const firstSheetName = wb.SheetNames[0];
         const ws = wb.Sheets[firstSheetName];
         const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
         const cleanRows = rows.filter(r => r.some(cell => String(cell).trim() !== ''));
+
         if (cleanRows.length < 2) {
           alert('El archivo está vacío o solo tiene encabezados.');
           return;
         }
-        const headerRow = cleanRows.at(0);
+
+        const headerRow = cleanRows[0];
         const headers = headerRow.map((h, i) => String(h).trim() || `Columna_${i + 1}`);
         const body = cleanRows.slice(1);
+
         if (side === 'A') {
           headersA = headers;
           dataA = body;
@@ -302,6 +306,7 @@
           nameB.textContent = `✅ ${file.name} (${body.length} filas)`;
           fillSelect(colB, headersB);
         }
+
         if (dataA.length && dataB.length) {
           colSelector.style.display = 'grid';
           compareBtn.disabled = false;
@@ -330,7 +335,7 @@
       dataA.forEach(r => {
         const k = norm(r[idxA]);
         if (!k) return;
-        if (!mapA.has(k)) mapA.set(k, new Array());
+        if (!mapA.has(k)) mapA.set(k, []);
         mapA.get(k).push(r);
       });
 
@@ -338,17 +343,22 @@
       dataB.forEach(r => {
         const k = norm(r[idxB]);
         if (!k) return;
-        if (!mapB.has(k)) mapB.set(k, new Array());
+        if (!mapB.has(k)) mapB.set(k, []);
         mapB.get(k).push(r);
       });
 
       const keys = new Set([...mapA.keys(), ...mapB.keys()]);
-      comparisonResult = new Array();
+      comparisonResult = [];
       let m = 0, oA = 0, oB = 0;
       const eA = new Array(headersA.length).fill('');
       const eB = new Array(headersB.length).fill('');
 
-      exportHeaders = ['Valor Clave', 'Estado', ...headersA.map(h => 'A_' + h), ...headersB.map(h => 'B_' + h)];
+      exportHeaders = [
+        'Valor Clave',
+        'Estado de Comparación',
+        ...headersA.map(h => '[Lista A] ' + h),
+        ...headersB.map(h => '[Lista B] ' + h)
+      ];
 
       keys.forEach(k => {
         const rA = mapA.get(k);
@@ -358,19 +368,31 @@
           const dk = String(rA[0][idxA]).trim();
           const max = Math.max(rA.length, rB.length);
           for (let i = 0; i < max; i++) {
-            comparisonResult.push({ key: dk, status: 'Coincide en ambos', row: [dk, 'Coincide en ambos', ...(rA[i] || rA[0]), ...(rB[i] || rB[0])] });
+            comparisonResult.push({
+              key: dk,
+              status: 'Coincide en ambos',
+              row: [dk, 'Coincide en ambos', ...(rA[i] || rA[0]), ...(rB[i] || rB[0])]
+            });
           }
         } else if (rA) {
           oA++;
           rA.forEach(r => {
             const dk = String(r[idxA]).trim();
-            comparisonResult.push({ key: dk, status: 'Solo en Lista A', row: [dk, 'Solo en Lista A', ...r, ...eB] });
+            comparisonResult.push({
+              key: dk,
+              status: 'Solo en Lista A (Falta en B)',
+              row: [dk, 'Solo en Lista A (Falta en B)', ...r, ...eB]
+            });
           });
         } else if (rB) {
           oB++;
           rB.forEach(r => {
             const dk = String(r[idxB]).trim();
-            comparisonResult.push({ key: dk, status: 'Solo en Lista B', row: [dk, 'Solo en Lista B', ...eA, ...r] });
+            comparisonResult.push({
+              key: dk,
+              status: 'Solo en Lista B (Nuevo)',
+              row: [dk, 'Solo en Lista B (Nuevo)', ...eA, ...r]
+            });
           });
         }
       });
@@ -383,21 +405,40 @@
       previewBody.innerHTML = '';
       comparisonResult.slice(0, 15).forEach(item => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${item.key}</td><td><strong>${item.status}</strong></td>`;
+        const tdKey = document.createElement('td');
+        const tdStatus = document.createElement('td');
+        tdKey.textContent = item.key;
+        tdStatus.textContent = item.status;
+        tdStatus.style.fontWeight = '600';
+        if (item.status.startsWith('Coincide')) tdStatus.style.color = '#065f46';
+        else if (item.status.includes('Lista A')) tdStatus.style.color = '#991b1b';
+        else tdStatus.style.color = '#92400e';
+        tr.appendChild(tdKey);
+        tr.appendChild(tdStatus);
         previewBody.appendChild(tr);
       });
 
+      updateUIState();
       resultsBox.style.display = 'block';
-      if (!isPro && comparisonResult.length > FREE_LIMIT) {
-        extraCount.textContent = comparisonResult.length - FREE_LIMIT;
-        paywallBox.style.display = 'block';
-      } else {
-        paywallBox.style.display = 'none';
-        if (isPro) downloadBtn.textContent = `Descargar Reporte Completo (${comparisonResult.length} filas en Excel)`;
-      }
     });
 
+    function updateUIState() {
+      const total = comparisonResult.length;
+      if (isPro) {
+        downloadBtn.textContent = `Descargar Reporte Completo (${total} filas en Excel)`;
+        paywallBox.style.display = 'none';
+      } else if (total > FREE_LIMIT) {
+        downloadBtn.textContent = `Descargar Muestra Gratuita (Primeras ${FREE_LIMIT} filas en Excel)`;
+        extraCount.textContent = total - FREE_LIMIT;
+        paywallBox.style.display = 'block';
+      } else {
+        downloadBtn.textContent = `Descargar Reporte Completo Gratis (${total} filas en Excel)`;
+        paywallBox.style.display = 'none';
+      }
+    }
+
     downloadBtn.addEventListener('click', () => {
+      if (!comparisonResult.length) return;
       const list = isPro ? comparisonResult : comparisonResult.slice(0, FREE_LIMIT);
       const ws = XLSX.utils.aoa_to_sheet([exportHeaders, ...list.map(x => x.row)]);
       const wb = XLSX.utils.book_new();
@@ -408,14 +449,14 @@
     unlockBtn.addEventListener('click', (e) => {
       e.preventDefault();
       const code = prompt('Ingresa tu código de licencia:');
-      if (code && code.trim().toUpperCase() === 'PRO2026') {
+      if (!code) return;
+      if (LICENSE_CODES.includes(code.trim().toUpperCase())) {
         isPro = true;
         localStorage.setItem('comp_pro_unlocked', 'true');
-        alert('¡Licencia activada! Ya puedes descargar el archivo completo.');
-        paywallBox.style.display = 'none';
-        downloadBtn.textContent = `Descargar Reporte Completo (${comparisonResult.length} filas en Excel)`;
-      } else if (code) {
-        alert('Código incorrecto.');
+        alert('✅ ¡Licencia activada! Ya puedes descargar el archivo completo.');
+        updateUIState();
+      } else {
+        alert('❌ Código incorrecto. Verifica el código enviado o contáctanos por WhatsApp.');
       }
     });
   </script>
